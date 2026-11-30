@@ -1,327 +1,75 @@
 import type { Metadata } from "next";
 import Link from "next/link";
+import { BrandMark, Icon, type IconName } from "@/components/icon";
 
 export const metadata: Metadata = {
-  title: "StokGuard - Rekonsiliasi & Audit Stok Fisik UMKM",
-  description:
-    "Sistem rekonsiliasi stok fisik dan pembukuan append-only untuk UMKM. Sandingkan transaksi harian dengan hitungan fisik di rak, verifikasi nota belanja via OCR lokal, dan audit selisih secara transparan.",
+  title: "StokGuard — Catatan jelas, stok terkendali",
+  description: "Pencatatan stok, pemeriksaan fisik, dan penyelesaian selisih untuk UMKM. Satu alur kerja dengan riwayat yang dapat ditelusuri.",
 };
 
+const workflows: { icon: IconName; title: string; description: string; detail: string }[] = [
+  { icon: "clipboard", title: "Opname fisik terarah tanpa tutup toko", description: "Periksa satu produk, bukan seluruh gudang sekaligus. Produk yang memerlukan perhatian muncul lebih dulu berdasarkan riwayat pemeriksaan.", detail: "Hitungan berbeda? Kasus selisih dibuka untuk ditelusuri, bukan langsung mengubah saldo." },
+  { icon: "receipt", title: "Nota pasar basah atau supplier langsung dipindai", description: "Unggah foto nota dan gunakan pembacaan OCR lokal sebagai titik awal. Sandingkan hasilnya dengan bukti asli sebelum dibukukan.", detail: "Hasil pembacaan selalu berupa draf. Tim Anda tetap memeriksa setiap baris." },
+  { icon: "history", title: "Tidak ada riwayat transaksi yang bisa diedit diam-diam", description: "Barang masuk, penjualan, dan koreksi tersimpan sebagai rangkaian mutasi. Setiap pencatatan memiliki pengguna dan waktu.", detail: "Salah input ditangani melalui pembalikan dengan persetujuan, bukan menghapus catatan lama." },
+];
+
 export default function HomePage() {
-  return (
-    <>
-      <header className="landing-nav" role="banner">
-        <Link href="/" className="wordmark" aria-label="Beranda StokGuard">
-          Stok<span>Guard</span>
-        </Link>
-        <nav className="landing-nav-links" aria-label="Navigasi umum">
-          <a href="#alur">Alur Operasional</a>
-          <a href="#perbandingan">Masalah Lapangan</a>
-          <a href="#peran">Pembagian Peran</a>
-        </nav>
-        <div>
-          <Link href="/login" className="button">
-            Masuk ke Aplikasi
-          </Link>
+  return <div className="site-page">
+    <header className="site-header">
+      <Link href="/" className="wordmark" aria-label="Beranda StokGuard"><BrandMark /><span className="brand-name">StokGuard</span></Link>
+      <nav aria-label="Navigasi umum"><a href="#alur">Cara kerja</a><a href="#perbandingan">Mengapa StokGuard</a><a href="#peran">Untuk tim Anda</a></nav>
+      <Link href="/login" className="site-login">Masuk aplikasi <Icon name="arrow" /></Link>
+    </header>
+
+    <main>
+      <section className="editorial-hero" aria-label="Pengenalan StokGuard">
+        <div className="editorial-hero-copy">
+          <div className="product-category"><span className="status-dot" />Pencatatan & pemeriksaan stok UMKM</div>
+          <h1>Catatan jelas.<br />Stok terkendali.</h1>
+          <div className="hero-bottom-copy"><p>Barang di rak punya cerita.<br />Pastikan catatan Anda mengikutinya.</p><p className="muted">Catat transaksi, periksa fisik, dan telusuri selisih. Satu ruang kerja untuk staf dan pemilik usaha.</p></div>
+          <div className="actions"><Link href="/login" className="button">Masuk ke usaha Anda <Icon name="arrow" /></Link><a href="#alur" className="text-action">Kenali alur kerjanya</a></div>
         </div>
-      </header>
-
-      <main className="landing-container">
-        {/* Hero Section */}
-        <section className="landing-hero" aria-label="Pengenalan StokGuard">
-          <div className="badge">Pencatatan Stok Lokal & Anti-Manipulasi UMKM</div>
-          <h1>Saat toko tutup sore ini, apa barang di rak benar-benar cocok dengan catatan kasir?</h1>
-          <p>
-            StokGuard dirancang untuk toko kelontong, distributor sembako, dan ritel UMKM yang lelah
-            dengan selisih barang di akhir bulan. Mengunci mutasi stok dalam buku besar yang tidak bisa
-            diedit diam-diam, membaca nota belanja kertas lewat OCR lokal, dan membuka investigasi
-            resmi tiap kali ada selisih fisik.
-          </p>
-          <div className="actions">
-            <Link href="/login" className="button">
-              Masuk ke Usaha Anda
-            </Link>
-            <a href="#alur" className="button secondary">
-              Pelajari Alur Kerja
-            </a>
+        <div className="ledger-scene" aria-label="Ilustrasi rekonsiliasi menggunakan contoh data">
+          <div className="scene-topline"><span>Catatan dari lantai toko</span><span className="example-label">Contoh data</span></div>
+          <div className="stock-sheet">
+            <div className="sheet-title"><div><Icon name="clipboard" /><span>Lembar pemeriksaan</span></div><span>ST / 019</span></div>
+            <div className="sheet-product"><span className="sheet-product-icon"><Icon name="box" /></span><div><h2>Minyak goreng 2 L</h2><p>MNY-02 / Rak depan / Pouch</p></div></div>
+            <dl className="sheet-counts"><div><dt>Dalam catatan</dt><dd>48</dd></div><div><dt>Di rak fisik</dt><dd>44</dd></div></dl>
+            <div className="sheet-difference"><span><span className="status-dot" />Selisih perlu ditelusuri</span><strong>−4 <small>pouch</small></strong></div>
+            <div className="sheet-note"><Icon name="audit" /><p>Hitungan dicatat. Kasus dibuka.<br /><strong>Menunggu pemeriksaan bersama.</strong></p></div>
+            <div className="sheet-footer"><span>Riwayat tersimpan</span><Icon name="shield" /></div>
           </div>
-        </section>
-
-        {/* Real Operational Workflows with Concrete UI Previews */}
-        <section id="alur" className="landing-section" aria-label="Alur kerja operasional">
-          <h2>Tiga alur kerja nyata di lantai toko</h2>
-          <p className="muted">
-            Bukan teori manajemen yang rumit. Tiga langkah konkret yang bisa langsung dijalankan
-            staf gudang dan pemilik toko setiap hari.
-          </p>
-
-          <div className="preview-showcase">
-            {/* Workflow 1: Opname Fisik & Tiket Selisih */}
-            <article className="preview-item">
-              <div className="preview-card" aria-label="Simulasi antarmuka opname fisik">
-                <div className="preview-bar">
-                  <span>Sesi Opname Fisik #ST-019 · Rak Depan</span>
-                  <span className="badge warning">Perlu Investigasi</span>
-                </div>
-                <div className="preview-content">
-                  <div>
-                    <strong>Minyak Goreng Sawit 2L Pouch</strong>
-                    <div className="muted" style={{ fontSize: "13px" }}>SKU: MNY-02 · Satuan Pouch</div>
-                  </div>
-                  <div className="comparison">
-                    <div>
-                      <dt>Saldo Sistem</dt>
-                      <dd>48</dd>
-                    </div>
-                    <div>
-                      <dt>Hitungan Fisik</dt>
-                      <dd>44</dd>
-                    </div>
-                    <div className="difference">
-                      <dt>Selisih Fisik</dt>
-                      <dd style={{ color: "var(--danger)" }}>-4 Pouch</dd>
-                    </div>
-                  </div>
-                  <div className="notice warning" style={{ margin: 0, fontSize: "13px" }}>
-                    <strong>Kasus Selisih #CASE-104 dibuka otomatis (Tenggat 24 Jam)</strong>
-                    <div style={{ marginTop: "4px" }}>
-                      Catatan staf: <em>&quot;2 pouch bocor di kardus bawah, 2 pouch tester display belum tercatat.&quot;</em> Menunggu keputusan pemilik.
-                    </div>
-                  </div>
-                </div>
-              </div>
-              <div className="preview-note">
-                <h3>1. Opname fisik terarah tanpa tutup toko</h3>
-                <p>
-                  Staf tidak perlu menghitung ratusan jenis barang sekaligus. Sistem memprioritaskan
-                  produk yang paling rawan selisih atau yang sering bergerak tanpa nota bukti dalam
-                  30 hari terakhir. Jika hitungan di rak berbeda dengan saldo sistem, tiket investigasi
-                  langsung terbuka otomatis.
-                </p>
-              </div>
-            </article>
-
-            {/* Workflow 2: OCR Nota Belanja Pasar */}
-            <article className="preview-item">
-              <div className="preview-card" aria-label="Simulasi ekstraksi nota OCR">
-                <div className="preview-bar">
-                  <span>Draf Nota Masuk #REC-202611 · Toko Grosir Sumber Rejeki</span>
-                  <span className="badge risk-low">OCR Selesai</span>
-                </div>
-                <div className="preview-content">
-                  <div style={{ display: "grid", gap: "8px", background: "#f4f6f9", padding: "12px", borderRadius: "8px", border: "1px dashed var(--line)" }}>
-                    <div style={{ display: "flex", justifyContent: "space-between", fontSize: "13px" }}>
-                      <strong>Bukti Foto Nota #7719</strong>
-                      <span className="muted">Tercap LUNAS · 24 Nov</span>
-                    </div>
-                    <div style={{ fontSize: "12px", color: "var(--muted)", fontStyle: "italic" }}>
-                      Foto nota kertas diproses langsung di mesin Tesseract lokal server toko.
-                    </div>
-                  </div>
-                  <div className="table-wrap">
-                    <table>
-                      <thead>
-                        <tr>
-                          <th>Item Terbaca</th>
-                          <th>Kuantitas</th>
-                          <th style={{ textAlign: "right" }}>Subtotal</th>
-                        </tr>
-                      </thead>
-                      <tbody>
-                        <tr>
-                          <td>Gula Pasir Kristal 1kg</td>
-                          <td>20 Pcs</td>
-                          <td style={{ textAlign: "right" }}>Rp 330.000</td>
-                        </tr>
-                        <tr>
-                          <td>Susu Kental Manis 370g</td>
-                          <td>24 Klg</td>
-                          <td style={{ textAlign: "right" }}>Rp 276.000</td>
-                        </tr>
-                      </tbody>
-                    </table>
-                  </div>
-                  <div style={{ display: "flex", gap: "8px", justifyContent: "flex-end" }}>
-                    <span className="button secondary" style={{ fontSize: "13px", minHeight: "36px", padding: "6px 12px" }}>Koreksi Baris</span>
-                    <span className="button" style={{ fontSize: "13px", minHeight: "36px", padding: "6px 12px" }}>Setujui & Tambah Stok</span>
-                  </div>
-                </div>
-              </div>
-              <div className="preview-note">
-                <h3>2. Nota pasar basah atau supplier langsung dipindai</h3>
-                <p>
-                  Nota belanja sering kusut, basah, atau tercecer di laci. Staf cukup memotret
-                  nota lewat kamera HP. Mesin OCR lokal mengekstrak nomor nota, tanggal, nama barang,
-                  dan total belanja. Hasilnya disandingkan berdampingan dengan foto asli untuk
-                  diverifikasi manusia sebelum resmi dibukukan.
-                </p>
-              </div>
-            </article>
-
-            {/* Workflow 3: Append-Only Ledger */}
-            <article className="preview-item">
-              <div className="preview-card" aria-label="Simulasi mutasi buku besar append-only">
-                <div className="preview-bar">
-                  <span>Buku Besar Mutasi Stok · Kopi Robusta 250g</span>
-                  <span className="badge">Terkunci Permanen</span>
-                </div>
-                <div className="preview-content">
-                  <div className="table-wrap">
-                    <table>
-                      <thead>
-                        <tr>
-                          <th>Waktu</th>
-                          <th>Jenis Mutasi</th>
-                          <th>Jumlah</th>
-                          <th>Saldo Akhir</th>
-                          <th>Oleh</th>
-                        </tr>
-                      </thead>
-                      <tbody>
-                        <tr>
-                          <td>08:30</td>
-                          <td>Barang Masuk</td>
-                          <td style={{ color: "var(--success)" }}>+20 Pcs</td>
-                          <td>45 Pcs</td>
-                          <td>staf_gudang</td>
-                        </tr>
-                        <tr>
-                          <td>13:15</td>
-                          <td>Penjualan Kasir</td>
-                          <td style={{ color: "var(--danger)" }}>-5 Pcs</td>
-                          <td>40 Pcs</td>
-                          <td>kasir_1</td>
-                        </tr>
-                        <tr>
-                          <td>16:45</td>
-                          <td>Pembalikan Koreksi</td>
-                          <td style={{ color: "var(--warning)" }}>-2 Pcs</td>
-                          <td><strong>38 Pcs</strong></td>
-                          <td>pemilik</td>
-                        </tr>
-                      </tbody>
-                    </table>
-                  </div>
-                  <div className="notice" style={{ margin: 0, fontSize: "13px", background: "#fdf8ee", borderColor: "#f3d99e" }}>
-                    <strong>Tidak ada tombol &quot;Hapus Mutasi&quot;</strong>
-                    <div style={{ marginTop: "4px" }}>
-                      Semua transaksi tercatat permanen. Koreksi salah input harus melalui pengajuan pembalikan resmi dengan jejak audit dua pihak.
-                    </div>
-                  </div>
-                </div>
-              </div>
-              <div className="preview-note">
-                <h3>3. Tidak ada riwayat transaksi yang bisa diedit diam-diam</h3>
-                <p>
-                  Di spreadsheet biasa, angka di baris mana pun bisa diganti tanpa jejak. Di StokGuard,
-                  buku besar bersifat append-only. Sekali mutasi tercatat, catatan tersebut tidak bisa
-                  diubah atau dihapus. Jika ada kesalahan input, staf mengajukan pembatalan (reversal)
-                  yang wajib disetujui pemilik toko.
-                </p>
-              </div>
-            </article>
-          </div>
-        </section>
-
-        {/* Realita Masalah Lapangan */}
-        <section id="perbandingan" className="landing-section" aria-label="Masalah operasional toko">
-          <h2>Realita lapangan: Mengapa cara lama selalu bocor?</h2>
-          <p className="muted">
-            Tiga celah terbesar pembukuan manual dan spreadsheet yang diselesaikan oleh StokGuard.
-          </p>
-
-          <div className="landing-compare-grid">
-            <div className="landing-compare-card">
-              <h3>Celah 1: File Excel Bisa Diedit Diam-diam</h3>
-              <p className="muted" style={{ fontSize: "14px", lineHeight: "1.6" }}>
-                Saat barang di gudang berkurang, sangat mudah bagi oknum untuk mengganti angka saldo di cell Excel tanpa ada catatan siapa yang mengubahnya.
-              </p>
-              <div style={{ marginTop: "12px", borderTop: "1px solid var(--line)", paddingTop: "12px", fontSize: "14px", color: "var(--ink)", fontWeight: "500" }}>
-                Di StokGuard: Saldo dihitung murni dari rantai mutasi terkunci. Setiap transaksi punya catatan pengguna dan waktu mutlak.
-              </div>
-            </div>
-
-            <div className="landing-compare-card">
-              <h3>Celah 2: Kertas Bon Luntur & Tercecer</h3>
-              <p className="muted" style={{ fontSize: "14px", lineHeight: "1.6" }}>
-                Nota thermal cepat pudar, nota pasar basah terkena minyak sayur, dan kertas bon belanja sering hilang di saku staf sebelum sempat direkap.
-              </p>
-              <div style={{ marginTop: "12px", borderTop: "1px solid var(--line)", paddingTop: "12px", fontSize: "14px", color: "var(--ink)", fontWeight: "500" }}>
-                Di StokGuard: Staf cukup memotret nota lewat HP. Berkas tersimpan lokal dengan sidik jari SHA-256 untuk mendeteksi nota ganda.
-              </div>
-            </div>
-
-            <div className="landing-compare-card">
-              <h3>Celah 3: Opname Cuma Pas Akhir Bulan</h3>
-              <p className="muted" style={{ fontSize: "14px", lineHeight: "1.6" }}>
-                Menghitung selisih hanya sebulan sekali membuat barang yang hilang tiga minggu lalu mustahil dilacak penyebab dan siapa yang bertugas saat itu.
-              </p>
-              <div style={{ marginTop: "12px", borderTop: "1px solid var(--line)", paddingTop: "12px", fontSize: "14px", color: "var(--ink)", fontWeight: "500" }}>
-                Di StokGuard: Opname harian terarah per 1-2 rak dalam hitungan 5 menit. Selisih langsung ditindaklanjuti sebelum bukti terlupakan.
-              </div>
-            </div>
-          </div>
-        </section>
-
-        {/* Roles Breakdown */}
-        <section id="peran" className="landing-section" aria-label="Pemisahan peran wewenang">
-          <h2>Pembagian wewenang yang tegas antara pemilik dan staf</h2>
-          <p className="muted">
-            Mencegah konflik internal dengan alur kerja yang transparan dan dapat dipertanggungjawabkan.
-          </p>
-
-          <div className="split" style={{ marginTop: "24px" }}>
-            <div className="panel stack">
-              <h3>Pemilik Usaha (Owner)</h3>
-              <ul style={{ margin: 0, paddingLeft: "20px", display: "grid", gap: "8px", fontSize: "15px", color: "var(--ink)" }}>
-                <li>Melihat produk prioritas yang paling sering mengalami selisih dalam 30 hari.</li>
-                <li>Menyetujui atau menolak penyelesaian tiket kasus selisih opname fisik.</li>
-                <li>Mengesahkan permohonan pembalikan (reversal) transaksi yang keliru.</li>
-                <li>Mengendalikan harga pokok barang dan menambahkan akun staf baru.</li>
-              </ul>
-            </div>
-
-            <div className="panel stack">
-              <h3>Staf Toko & Gudang (Staff)</h3>
-              <ul style={{ margin: 0, paddingLeft: "20px", display: "grid", gap: "8px", fontSize: "15px", color: "var(--ink)" }}>
-                <li>Mencatat mutasi barang masuk dan keluar saat transaksi berlangsung.</li>
-                <li>Memotret nota belanja dan memeriksa draf hasil pembacaan OCR lokal.</li>
-                <li>Menghitung fisik barang di rak saat jadwal opname tanpa melihat saldo acuan sistem.</li>
-                <li>Memberikan keterangan tertulis jika terdapat barang rusak atau hilang.</li>
-              </ul>
-            </div>
-          </div>
-        </section>
-
-        {/* Banner CTA */}
-        <section className="landing-cta-banner" aria-label="Mulai sekarang">
-          <h2>Mulai amankan stok fisik toko Anda</h2>
-          <p className="muted">
-            Gunakan sistem rekonsiliasi yang transparan, aman, dan siap dijalankan langsung di tempat usaha Anda.
-          </p>
-          <Link href="/login" className="button">
-            Masuk ke Aplikasi
-          </Link>
-        </section>
-      </main>
-
-      <footer className="landing-footer">
-        <div className="landing-footer-inner">
-          <div>
-            <div className="wordmark">
-              Stok<span>Guard</span>
-            </div>
-            <p className="muted" style={{ margin: "4px 0 0", fontSize: "14px" }}>
-              Sistem rekonsiliasi dan investigasi selisih stok UMKM Indonesia.
-            </p>
-          </div>
-          <div>
-            <Link href="/login" className="button secondary">
-              Halaman Masuk
-            </Link>
-          </div>
+          <div className="scene-caption"><span className="caption-rule" /><p>Selisih bukan kesimpulan.<br />Ini awal pemeriksaan.</p></div>
         </div>
-      </footer>
-    </>
-  );
+      </section>
+
+      <div className="trust-strip"><span><Icon name="store" />Berjalan di lingkungan usaha Anda</span><span><Icon name="history" />Riwayat transaksi permanen</span><span><Icon name="shield" />Pengajuan dan persetujuan terpisah</span></div>
+
+      <section id="alur" className="workflow-section">
+        <div className="section-intro"><span className="section-index">Alur operasional</span><h2>Tiga alur kerja nyata<br />di lantai toko</h2><p>Bukan satu lagi spreadsheet.<br />Sebuah cara kerja yang selesai sampai pemeriksaan.</p></div>
+        <div className="workflow-ledger">
+          {workflows.map((flow, index) => <article key={flow.title} className="workflow-row"><div className="workflow-number">0{index + 1}</div><div className="workflow-main"><Icon name={flow.icon} /><h3>{flow.title}</h3><p>{flow.description}</p></div><div className="workflow-detail"><span>Yang membedakan</span><p>{flow.detail}</p></div></article>)}
+        </div>
+      </section>
+
+      <section id="perbandingan" className="accountability-section">
+        <div className="section-intro"><span className="section-index">Kejelasan, bukan dugaan</span><h2>Realita lapangan.<br />Catatan harus bisa menjawab.</h2><p>Barang berkurang, nota tercecer, atau hitungan berbeda. Yang Anda butuhkan adalah jejak yang utuh.</p></div>
+        <div className="ledger-comparison" role="region" aria-label="Perbandingan pencatatan manual dengan StokGuard" tabIndex={0}>
+          <table><thead><tr><th>Di lantai toko</th><th>Dengan cara biasa</th><th>Dengan StokGuard</th></tr></thead><tbody>
+            <tr><th scope="row"><Icon name="history" />Angka dikoreksi</th><td>Saldo lama tertimpa. Penyebab perubahan sulit ditelusuri.</td><td><Icon name="check" />Mutasi lama tetap ada. Koreksi memiliki riwayatnya sendiri.</td></tr>
+            <tr><th scope="row"><Icon name="receipt" />Nota pembelian masuk</th><td>Bukti dan catatan terpisah, lalu direkap belakangan.</td><td><Icon name="check" />Foto nota tersimpan dan draf diperiksa sebelum dibukukan.</td></tr>
+            <tr><th scope="row"><Icon name="clipboard" />Hitungan rak berbeda</th><td>Selisih baru diketahui saat rekap dan sulit dijelaskan.</td><td><Icon name="check" />Kasus dibuka untuk investigasi dan keputusan pemilik.</td></tr>
+          </tbody></table>
+        </div>
+      </section>
+
+      <section id="peran" className="roles-section">
+        <div className="section-intro"><span className="section-index">Bekerja bersama, tanggung jawab terpisah</span><h2>Satu catatan.<br />Dua peran yang saling menjaga.</h2></div>
+        <div className="roles-layout"><article className="role-column"><Icon name="store" /><h3>Staf toko & gudang</h3><p>Yang paling dekat dengan barang, mencatat apa yang terjadi.</p><ul><li>Catat barang masuk dan keluar</li><li>Unggah dan periksa draf nota</li><li>Hitung stok fisik dan jelaskan selisih</li><li>Lampirkan bukti untuk pemeriksaan</li></ul></article><div className="role-connection" aria-hidden="true"><Icon name="shield" /><span>Jejak audit</span></div><article className="role-column"><Icon name="shield" /><h3>Pemilik usaha</h3><p>Meninjau bukti dan memutuskan penyelesaian, bukan menebak penyebabnya.</p><ul><li>Pantau produk yang perlu diperiksa</li><li>Tinjau pengajuan penyelesaian selisih</li><li>Putuskan permohonan pembalikan</li><li>Kelola produk dan harga pokok</li></ul></article></div>
+      </section>
+
+      <section className="closing-section"><BrandMark /><div><h2>Mulai dari catatan<br />yang bisa dipercaya.</h2><p>Ruang kerja stok untuk usaha Anda. Dari transaksi pertama sampai pemeriksaan terakhir.</p></div><Link href="/login" className="button">Masuk ke aplikasi <Icon name="arrow" /></Link></section>
+    </main>
+    <footer className="site-footer"><Link href="/" className="wordmark"><BrandMark /><span className="brand-name">StokGuard</span></Link><p>Pencatatan, pemeriksaan, dan rekonsiliasi stok UMKM.</p><span>Dibuat untuk pekerjaan nyata.</span></footer>
+  </div>;
 }

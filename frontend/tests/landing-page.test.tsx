@@ -18,9 +18,11 @@ it("renders StokGuard anti-slop landing page with real operational previews and 
   expect(
     screen.getByRole("heading", {
       level: 1,
-      name: /saat toko tutup sore ini/i,
+      name: /catatan jelas.*stok terkendali/i,
     })
   ).toBeInTheDocument();
+  expect(screen.getByText("Contoh data")).toBeInTheDocument();
+  expect(screen.getByText("Selisih perlu ditelusuri")).toBeInTheDocument();
   expect(
     screen.getByRole("heading", {
       level: 2,

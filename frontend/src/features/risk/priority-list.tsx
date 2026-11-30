@@ -4,12 +4,13 @@ import { QueryState } from "@/components/query-state";
 import { useCases, caseStatusNames } from "@/features/cases/api";
 import { useDashboard, type RiskAssessment } from "./api";
 import { formatTime } from "@/lib/format";
+import { Icon } from "@/components/icon";
 
 const riskLabels: Record<RiskAssessment["priority"], string> = {
-  high: "[!] Tinggi",
-  medium: "[~] Sedang",
-  low: "[✓] Rendah",
-  insufficient: "[i] Histori belum cukup",
+  high: "Tinggi",
+  medium: "Sedang",
+  low: "Rendah",
+  insufficient: "Histori belum cukup",
 };
 
 export function PriorityList() {
@@ -35,12 +36,12 @@ export function PriorityList() {
         void cases.refetch();
       }}
     >
-      <div className="stack">
+      <div className="stack dashboard-body">
         <section
           className="stat-grid"
           aria-label="Ringkasan usaha"
         >
-          <article className="panel stat-tile">
+          <article className="panel stat-tile stat-tile-primary">
             <span className="muted">Produk aktif dipantau</span>
             <strong className="stat-number">{activeProductsCount}</strong>
             <span className="muted">
@@ -63,20 +64,19 @@ export function PriorityList() {
           </article>
         </section>
 
-        <div className="actions" role="group" aria-label="Pekerjaan stok"><Link className="button" href="/record">Catat transaksi</Link><Link className="button secondary" href="/record">Periksa draf nota</Link></div>
+        <div className="dashboard-columns">
 
-        <section className="panel stack" aria-label="Prioritas cek fisik produk">
+        <section className="priority-section" aria-label="Prioritas cek fisik produk">
           <div className="page-heading">
             <div>
+              <span className="page-context">Pemeriksaan fisik</span>
               <h2>Urutan prioritas cek fisik</h2>
               <p className="muted">
-                Dihitung dengan aturan deterministik{" "}
-                <strong>{ruleVersion}</strong> pada jendela waktu{" "}
-                <strong>30 hari terakhir</strong> tanpa skor persentase buatan.
+                 Berdasarkan riwayat 30 hari terakhir. Aturan {ruleVersion}, bukan prediksi.
               </p>
             </div>
             <Link className="button secondary" href="/stocktakes">
-              Mulai cek fisik
+              <Icon name="clipboard" />Mulai cek fisik
             </Link>
           </div>
 
@@ -88,113 +88,44 @@ export function PriorityList() {
               </Link>
             </div>
           ) : (
-            <div className="table-wrap responsive-table" tabIndex={0} role="region" aria-label="Gulir daftar prioritas cek fisik">
-              <table>
-                <caption className="sr-only">
-                  Daftar prioritas cek fisik produk
-                </caption>
-                <thead>
-                  <tr>
-                    <th>Produk</th>
-                    <th>Tingkat prioritas</th>
-                    <th>Alasan aturan</th>
-                    <th>Kasus / koreksi</th>
-                    <th>Tindakan</th>
-                  </tr>
-                </thead>
-                <tbody>
-                  {items.map(({ product, risk }) => (
-                    <tr key={product.id}>
-                      <td>
-                        <strong>{product.name}</strong>
-                        <div className="muted">
-                          {product.sku} · Satuan {product.unit}
-                        </div>
-                      </td>
-                      <td data-label="Prioritas cek fisik">
-                        <span className={`badge risk-${risk.priority}`}>
-                          {riskLabels[risk.priority]}
-                        </span>
-                      </td>
-                      <td data-label="Alasan pemeriksaan">
-                        <ul className="reason-list">
-                          {risk.reasons.map((reason, idx) => (
-                            <li key={idx}>{reason}</li>
-                          ))}
-                        </ul>
-                      </td>
-                      <td data-label="Riwayat 30 hari">
-                        {risk.case_count} kasus · {risk.missing_evidence_corrections} koreksi tanpa bukti
-                      </td>
-                      <td>
-                        <Link className="button secondary" href="/stocktakes" aria-label={`Buka opname untuk memilih produk ${product.name}`}>
-                          Buka opname
-                        </Link>
-                      </td>
-                    </tr>
-                  ))}
-                </tbody>
-              </table>
-            </div>
+            <ol className="priority-ledger" aria-label="Daftar prioritas cek fisik produk">
+              {items.map(({ product, risk }, index) => <li key={product.id} className={`priority-entry priority-entry-${risk.priority}`}>
+                <div className="priority-rank">{String(index + 1).padStart(2, "0")}</div>
+                <div className="priority-entry-body">
+                  <div className="priority-entry-heading"><div><h3>{product.name}</h3><span className="product-reference">{product.sku} / {product.unit}</span></div><span className={`badge risk-${risk.priority}`}>{riskLabels[risk.priority]}</span></div>
+                  <ul className="priority-reasons">{risk.reasons.map((reason, idx) => <li key={idx}>{reason}</li>)}</ul>
+                  <div className="priority-entry-footer"><span>{risk.case_count} kasus <span aria-hidden="true">/</span> {risk.missing_evidence_corrections} koreksi tanpa bukti</span><Link href="/stocktakes" aria-label={`Buka opname untuk memilih produk ${product.name}`}>Buka opname <Icon name="arrow" /></Link></div>
+                </div>
+              </li>)}
+            </ol>
           )}
         </section>
 
+        <aside className="dashboard-aside" aria-label="Panduan dan tindak lanjut">
+        <div className="examination-note"><Icon name="shield" /><h2>Periksa faktanya.<br />Jaga catatannya.</h2><p>Prioritas membantu menentukan apa yang perlu dicek. Selisih tetap harus ditelusuri, bukan disimpulkan.</p><Link href="/record">Periksa draf nota <Icon name="arrow" /></Link></div>
         <section
-          className="panel stack"
+          className="case-inbox"
           aria-label="Kasus selisih yang masih berjalan"
         >
           <div className="page-heading">
             <div>
-              <h2>Kasus selisih yang perlu ditindaklanjuti</h2>
+              <h2>Perlu tindak lanjut</h2>
               <p className="muted">
-                Menampilkan kasus dengan status investigasi, menunggu tinjauan pemilik,
-                atau wajib hitung ulang.
+                Kasus selisih yang masih berjalan
               </p>
             </div>
-            <Link className="button secondary" href="/cases">
-              Semua kasus
-            </Link>
           </div>
           {unresolvedCases.length === 0 ? (
-            <p className="muted">
+            <p className="inbox-empty">
               {unresolvedCasesCount === 0 ? "Tidak ada kasus selisih yang sedang berjalan." : "Tidak ada kasus terbuka pada 50 riwayat yang dimuat. Buka Semua kasus untuk menelusuri riwayat lainnya."}
             </p>
           ) : (
-            <div className="table-wrap responsive-table" tabIndex={0} role="region" aria-label="Gulir kasus selisih berjalan">
-              <table>
-                <caption className="sr-only">
-                  Kasus selisih yang belum selesai
-                </caption>
-                <thead>
-                  <tr>
-                    <th>Selisih (fisik − sistem)</th>
-                    <th>Status</th>
-                    <th>Dibuka</th>
-                    <th>Tindakan</th>
-                  </tr>
-                </thead>
-                <tbody>
-                  {unresolvedCases.map((item) => (
-                    <tr key={item.id}>
-                      <td className="number" data-label="Selisih fisik − sistem">{item.difference_quantity}</td>
-                      <td data-label="Status">{caseStatusNames[item.status] || item.status}</td>
-                      <td data-label="Dibuka">{formatTime(item.created_at)}</td>
-                      <td>
-                        <Link
-                          className="button secondary"
-                          href={`/cases/${item.id}`}
-                          aria-label={`Buka kasus ${item.id.slice(0, 8)}`}
-                        >
-                          Buka kasus
-                        </Link>
-                      </td>
-                    </tr>
-                  ))}
-                </tbody>
-              </table>
-            </div>
+            <ul className="inbox-list">{unresolvedCases.map((item) => <li key={item.id}><Link href={`/cases/${item.id}`}><div className="inbox-row"><span className="case-reference">#{item.id.slice(0, 8)}</span><strong>{item.difference_quantity}</strong></div><span>{caseStatusNames[item.status] || item.status}</span><div className="inbox-row"><time>{formatTime(item.created_at)}</time><span className="sr-only">Buka kasus</span><Icon name="arrow" /></div></Link></li>)}</ul>
           )}
+          <Link className="inbox-all" href="/cases">Semua kasus <Icon name="arrow" /></Link>
         </section>
+        </aside>
+        </div>
       </div>
     </QueryState>
   );
