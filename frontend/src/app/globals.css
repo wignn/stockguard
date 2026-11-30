@@ -730,7 +730,12 @@ td .button { min-height:36px; padding:6px 12px; font-size:13px; }
 /* Tables keep words intact; narrow containers scroll instead of splitting words. */
 .responsive-table td,.responsive-table th { overflow-wrap:normal; word-break:normal; }
 .responsive-table td:first-child { overflow-wrap:anywhere; }
-.review-layout { display:grid; gap:28px; min-width:0; align-items:start; }
+.review-layout,.stocktakes-layout { display:grid; gap:28px; min-width:0; align-items:start; }
+.stocktakes-layout > .work-column:first-child { width:100%; max-width:560px; }
+.stocktakes-case-table { min-width:720px; }
+.stocktakes-case-table th:first-child { width:34%; }
+.stocktakes-case-table .quantity-cell,.stocktakes-case-table .badge,.stocktakes-case-table .button { white-space:nowrap; }
+.stocktakes-case-table .quantity-cell { font-variant-numeric:tabular-nums; }
 .review-page h2 { font-size:21px; }
 .review-table { min-width:680px; }
 .review-table th:first-child { width:34%; }
@@ -743,6 +748,7 @@ td .button { min-height:36px; padding:6px 12px; font-size:13px; }
 }
 @media(max-width:699px) {
   .review-table { min-width:0; }
+  .stocktakes-case-table { min-width:0; }
   .review-table td .button { width:auto; }
 }
 @media(prefers-reduced-motion:reduce) {

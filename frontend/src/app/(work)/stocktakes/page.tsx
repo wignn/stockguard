@@ -56,16 +56,16 @@ export default function StocktakesPage() {
 
       {error && <p role="alert" className="notice error">{error}</p>}
 
-      <div className="work-layout">
+      <div className="stocktakes-layout">
         <div className="work-column">
           <section className="panel stack" aria-label="Mulai opname baru">
-            <h2>Mulai sesi opname</h2>
+            <h2>Mulai opname</h2>
             <QueryState loading={products.isPending} error={products.error} retry={() => void products.refetch()}>
               {!activeProducts.length ? (
                 <p className="muted">Belum ada produk aktif. <Link href="/products">Buka produk</Link></p>
               ) : (
                 <form onSubmit={start} className="stack">
-                  <FormField id="stocktake-product" label="Produk untuk dihitung">
+                  <FormField id="stocktake-product" label="Produk">
                     <select id="stocktake-product" required value={selectedProduct} onChange={(event) => setSelectedProduct(event.target.value)}>
                       <option value="">Pilih produk</option>
                       {activeProducts.map((item) => (
@@ -73,7 +73,7 @@ export default function StocktakesPage() {
                       ))}
                     </select>
                   </FormField>
-                  <button type="submit" disabled={!selectedProduct || busy}>{busy ? "Memulai…" : "Mulai sesi opname"}</button>
+                  <button type="submit" disabled={!selectedProduct || busy}>{busy ? "Memulai…" : "Mulai opname"}</button>
                 </form>
               )}
             </QueryState>
@@ -90,13 +90,13 @@ export default function StocktakesPage() {
               empty={cases.data?.total === 0 ? "Belum ada kasus selisih." : undefined}
             >
               <div className="table-wrap responsive-table" tabIndex={0} role="region" aria-label="Gulir kasus selisih">
-                <table>
+                <table className="stocktakes-case-table">
                   <caption className="sr-only">Daftar kasus selisih stok</caption>
                   <thead>
                     <tr>
                       <th>Produk</th>
                       <th>Selisih</th>
-                      <th>Perkiraan nilai</th>
+                      <th>Estimasi nilai</th>
                       <th>Status</th>
                       <th>Tindakan</th>
                     </tr>
@@ -106,11 +106,11 @@ export default function StocktakesPage() {
                       const prod = productMap.get(item.product_id);
                       return (
                         <tr key={item.id}>
-                          <td>{prod ? `${prod.sku} · ${prod.name}` : item.product_id.slice(0, 8)}</td>
-                          <td data-label="Selisih fisik − sistem">{formatQuantity(item.difference_quantity)} {prod?.unit || ""}</td>
-                          <td data-label="Perkiraan nilai">{formatRupiah(item.estimated_value_rupiah)}</td>
-                          <td data-label="Status">{caseStatusNames[item.status] || item.status}</td>
-                          <td><Link href={`/cases/${item.id}`}>Buka kasus {prod?.name || item.id.slice(0, 6)}</Link></td>
+                          <td><strong>{prod?.name || item.product_id.slice(0, 8)}</strong>{prod && <div className="muted">{prod.sku}</div>}</td>
+                          <td className="quantity-cell" data-label="Selisih fisik − sistem">{formatQuantity(item.difference_quantity)} {prod?.unit || ""}</td>
+                          <td className="quantity-cell" data-label="Estimasi nilai">{formatRupiah(item.estimated_value_rupiah)}</td>
+                          <td data-label="Status"><span className="badge">{caseStatusNames[item.status] || item.status}</span></td>
+                          <td><Link className="button secondary" href={`/cases/${item.id}`} aria-label={`Buka kasus ${prod?.name || item.id.slice(0, 6)}`}>Buka kasus</Link></td>
                         </tr>
                       );
                     })}
