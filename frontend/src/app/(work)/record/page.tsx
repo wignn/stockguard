@@ -79,13 +79,12 @@ export default function RecordPage() {
       <div>
         <h1>Catat transaksi</h1>
         <p className="muted">
-          Catat satu jenis barang masuk atau keluar secara langsung, atau unggah
-          foto nota untuk diperiksa menjadi draf transaksi.
+          Catat barang masuk atau keluar, atau buat draf dari nota.
         </p>
       </div>
 
       <div className="record-layout">
-      {business && <section className="panel stack" aria-label="Pencatatan langsung"><h2>Isi transaksi langsung</h2><MovementForm key={business.business_id} /></section>}
+      {business && <section className="panel stack" aria-label="Pencatatan langsung"><h2>Transaksi langsung</h2><MovementForm key={business.business_id} /></section>}
 
       {business && (
         <section
@@ -93,10 +92,9 @@ export default function RecordPage() {
           aria-label="Unggah nota dan buat draf transaksi"
         >
           <div>
-            <h2>Unggah nota & draf bacaan</h2>
+            <h2>Draf dari nota</h2>
             <p className="muted">
-              Unggah foto nota (JPG/PNG) untuk diproses OCR lokal atau diisi manual
-              per baris sebelum dibukukan ke stok.
+              Unggah JPG/PNG. Periksa hasil OCR atau isi manual sebelum dibukukan.
             </p>
           </div>
 

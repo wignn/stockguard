@@ -53,7 +53,7 @@ it("presents cases queue and reversal queue in adjacent work areas for owners", 
   const casesQueue = await screen.findByRole("region", { name: "Antrean kasus selisih" });
   const reversalQueue = screen.getByRole("region", { name: "Antrean permintaan pembalikan" });
 
-  expect(casesQueue.closest(".work-layout")).not.toBeNull();
-  expect(reversalQueue.closest(".work-layout")).toBe(casesQueue.closest(".work-layout"));
+  expect(casesQueue.closest(".review-layout")).not.toBeNull();
+  expect(reversalQueue.closest(".review-layout")).toBe(casesQueue.closest(".review-layout"));
   expect(casesQueue.closest(".work-column")).not.toBe(reversalQueue.closest(".work-column"));
 });

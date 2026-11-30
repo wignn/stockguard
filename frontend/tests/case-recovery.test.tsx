@@ -46,11 +46,11 @@ it("replays the original reversal decision after lost response and refresh even 
     return new Response(JSON.stringify({ items: [{ id: "r1", original_movement_id: "m1", user_id: "staff", status: posts.length ? "resolved" : "pending_review", version: 1, created_at: "2026-11-09T08:00:00Z", reason: "Salah catat" }], total: 1 }));
   });
   mount(<ReversalReview />);
-  fireEvent.click(await screen.findByRole("button", { name: "Setujui pembalikan" }));
+  fireEvent.click(await screen.findByRole("button", { name: "Setujui" }));
   await screen.findByText("Respons terputus");
   cleanup();
   mount(<ReversalReview />);
-  fireEvent.click(await screen.findByRole("button", { name: "Ulangi keputusan pembalikan asli" }));
+  fireEvent.click(await screen.findByRole("button", { name: "Ulangi keputusan" }));
   await screen.findByText("Keputusan pembalikan tersimpan.");
   expect(posts).toHaveLength(2);
   expect(posts[1]).toEqual(posts[0]);
@@ -71,11 +71,11 @@ it("clears a definitive reversal conflict so a revised decision can be sent", as
     return new Response(JSON.stringify({ items: [{ id: "r1", original_movement_id: "m1", user_id: "staff", status: "pending_review", version: 1, created_at: "2026-11-09T08:00:00Z", reason: "Salah catat" }], total: 1 }));
   });
   mount(<ReversalReview />);
-  fireEvent.click(await screen.findByRole("button", { name: "Setujui pembalikan" }));
+  fireEvent.click(await screen.findByRole("button", { name: "Setujui" }));
   await screen.findByText("Saldo berubah");
   expect(pendingMutations()).toEqual([]);
-  fireEvent.change(screen.getByLabelText("Catatan keputusan pembalikan"), { target: { value: "Sudah diperiksa ulang" } });
-  fireEvent.click(screen.getByRole("button", { name: "Setujui pembalikan" }));
+  fireEvent.change(screen.getByLabelText("Catatan keputusan"), { target: { value: "Sudah diperiksa ulang" } });
+  fireEvent.click(screen.getByRole("button", { name: "Setujui" }));
   await screen.findByText("Keputusan pembalikan tersimpan.");
   expect(attempts).toBe(2);
 });

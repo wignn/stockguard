@@ -83,7 +83,7 @@ function ReversalItem({ item, onDone }: { item: ReversalView; onDone: () => void
   return (
     <div className="panel stack">
       <div>
-        <strong>Permintaan pembalikan #{item.id.slice(0, 8)}</strong>
+        <strong>Pembalikan #{item.id.slice(0, 8)}</strong>
         <p className="muted">Transaksi asli: {item.original_movement_id} · Diajukan {formatTime(item.created_at)} · Status: {item.status === "pending_review" ? "Menunggu tinjauan" : item.status === "resolved" ? "Disetujui" : "Ditolak"}</p>
       </div>
       <p>Alasan pengajuan: {item.reason}</p>
@@ -92,7 +92,7 @@ function ReversalItem({ item, onDone }: { item: ReversalView; onDone: () => void
       {pending && role === "owner" && !isSelf && (
         <div className="notice">
           <p>Hasil keputusan belum pasti. Ulangi keputusan dengan isian dan nomor permintaan asli.</p>
-          <button type="button" disabled={busy} onClick={() => void send(pending)}>Ulangi keputusan pembalikan asli</button>
+          <button type="button" disabled={busy} onClick={() => void send(pending)}>Ulangi keputusan</button>
         </div>
       )}
 
@@ -103,12 +103,12 @@ function ReversalItem({ item, onDone }: { item: ReversalView; onDone: () => void
           </div>
         ) : (
           <form onSubmit={(event: FormEvent) => event.preventDefault()} className="stack">
-            <FormField id={`rev-note-${item.id}`} label="Catatan keputusan pembalikan" hint="Wajib diisi bila menolak permintaan.">
+            <FormField id={`rev-note-${item.id}`} label="Catatan keputusan" hint="Wajib untuk penolakan.">
               <input id={`rev-note-${item.id}`} value={note} onChange={(event) => setNote(event.target.value)} />
             </FormField>
             <div className="actions">
-              <button type="button" disabled={busy} onClick={() => void decide("approve")}>Setujui pembalikan</button>
-              <button type="button" className="secondary" disabled={busy} onClick={() => void decide("reject")}>Tolak pembalikan</button>
+              <button type="button" disabled={busy} onClick={() => void decide("approve")}>Setujui</button>
+              <button type="button" className="secondary" disabled={busy} onClick={() => void decide("reject")}>Tolak</button>
             </div>
           </form>
         )
@@ -121,12 +121,12 @@ export function ReversalReview() {
   const reversals = useReversalRequests(0, 50);
   return (
     <section className="stack" aria-label="Antrean permintaan pembalikan">
-      <h2>Permintaan pembalikan transaksi</h2>
+      <h2>Pembalikan transaksi</h2>
       <QueryState
         loading={reversals.isPending}
         error={reversals.error}
         retry={() => void reversals.refetch()}
-        empty={reversals.data?.total === 0 ? "Belum ada permintaan pembalikan transaksi." : undefined}
+        empty={reversals.data?.total === 0 ? "Tidak ada pengajuan pembalikan." : undefined}
       >
         <div className="stack">
           {reversals.data?.items.map((item) => (

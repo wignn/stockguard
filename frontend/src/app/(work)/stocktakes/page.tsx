@@ -49,8 +49,8 @@ export default function StocktakesPage() {
     <div className="stack">
       <div className="page-heading">
         <div>
-          <h1>Opname dan kasus selisih</h1>
-          <p className="muted">Mulai sesi hitung fisik 15 menit atau lanjutkan pemeriksaan selisih yang masih terbuka.</p>
+          <h1>Opname</h1>
+          <p className="muted">Hitung stok fisik dalam sesi 15 menit atau lanjutkan kasus selisih.</p>
         </div>
       </div>
 
